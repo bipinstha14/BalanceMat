@@ -163,6 +163,79 @@
 <footer>
   Balance Mat · Authorised access only
 </footer>
+<dialog id="accessPopup" style="
+  border: none;
+  border-radius: 16px;
+  padding: 35px;
+  width: 90%;
+  max-width: 420px;
+  box-sizing: border-box;
+  text-align: center;
+  background: white;
+  color: #0f172a;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+">
 
+  <div style="font-size: 40px;">🔒</div>
+
+  <h2 style="color: #0f172a;">
+    Access Required
+  </h2>
+
+  <p style="color: #475569; line-height: 1.6;">
+    Access to the Balance Mat Virtual Data Room
+    is restricted to authorised users.
+  </p>
+
+  <p style="color: #475569;">
+    For access details, please contact:
+  </p>
+
+  <a href="mailto:Ian.Bergman@balancemat.com.au"
+     style="color: #2563eb;
+            font-weight: bold;
+            overflow-wrap: anywhere;">
+    Ian.Bergman@balancemat.com.au
+  </a>
+
+  <br><br>
+
+  <a href="mailto:Ian.Bergman@balancemat.com.au?subject=Balance%20Mat%20Data%20Room%20Access%20Request"
+     style="
+       display: block;
+       padding: 12px;
+       background: #2563eb;
+       color: white;
+       border-radius: 8px;
+       text-decoration: none;
+       font-weight: bold;
+     ">
+    Request Access
+  </a>
+
+  <br>
+
+  <button type="button"
+          onclick="document.getElementById('accessPopup').close()"
+          style="
+            width: 100%;
+            background: #e2e8f0;
+            color: #0f172a;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+          ">
+    Close
+  </button>
+
+</dialog>
+
+<style>
+  #accessPopup::backdrop {
+    background: rgba(15, 23, 42, 0.75);
+    backdrop-filter: blur(5px);
+  }
+</style>
 </body>
 </html>
