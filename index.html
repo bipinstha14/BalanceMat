@@ -221,24 +221,6 @@
 </style>
 </head>
     <script>
-function openVdrModal() {
-    document.getElementById("vdrModal").style.display = "flex";
-}
-
-function closeVdrModal() {
-    document.getElementById("vdrModal").style.display = "none";
-}
-
-function checkAccess() {
-    const code = document.getElementById("vdrPasscode").value;
-
-    if (code === "2602") {
-        window.location.href = "vdr.html";
-    } else {
-        alert("Email Ian.Bergman@balancemat.com.au for access code");
-    }
-}
-
 /* Dropdown toggle - click-based (works on mobile, not just hover). Supports multiple dropdowns. */
 function toggleMobileMenu() {
     const nav = document.getElementById("navLinks");
@@ -379,7 +361,7 @@ function switchTab(tab, evt) {
     </a>
 
     <div class="dropdown-menu">
-        <a href="#" onclick="openVdrModal(); return false;">
+        <a href="vdr.html">
             🔒 Secure Data Room
         </a>
         <a href="avant-group.html">Public Data Room</a>
@@ -719,18 +701,6 @@ counters.forEach(counter => {
         <a href="mailto:Ian.Bergman@balancemat.com.au" class="btn">Email Corporate Office</a>
         <p style="margin-top: 3rem; color: var(--gray); font-size: 0.85rem;">&copy; 2026 Balance Mat Pty Ltd. All Rights Reserved. Patented System.</p>
     </footer>
-
-    <!-- Secure Virtual Data Room Access Popup Modal Box -->
-    <div id="vdrModal" style="display: none; position: fixed; z-index: 3000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(15,23,42,0.85); backdrop-filter: blur(5px); justify-content: center; align-items: center;">
-        <div style="background: white; color: #0f172a; padding: 2.5rem; border-radius: 16px; width: 90%; max-width: 450px; text-align: center; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.2);">
-            <h3 style="font-size: 1.5rem; margin-bottom: 0.5rem; font-weight: 700;">Secure Corporate Directory</h3>
-            <p style="color: #64748b; font-size: 0.9rem; margin-bottom: 1.5rem;">All Balance Mat user manuals, validation data, and corporate files are restricted. Enter your access code to view files.</p>
-            
-            <input type="password" id="vdrPasscode" placeholder="Enter Access Code" style="width: 100%; padding: 0.75rem; border: 1px solid #cbd5e1; border-radius: 8px; margin-bottom: 1rem; font-size: 1rem; text-align: center; color: #0f172a; background: #fff;">
-            <button onclick="checkAccess()" class="btn">Enter</button>
-<button onclick="closeVdrModal()" class="btn" style="background:#64748b;">Close</button>
-        </div>
-    </div>
 
 </body>
 </html>
