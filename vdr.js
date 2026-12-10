@@ -492,11 +492,16 @@ $('form').onsubmit = async e => {
 
     const data = await r.json();
 
-    if (!r.ok || !data.access_token) {
-      throw Error(
-        'Sign-in failed. Check your authorised email and password.'
-      );
-    }
+   if (!r.ok || !data.access_token) {
+  if (r.status === 400 || r.status === 401) {
+    status('');
+    $('password').value = '';
+    $('accessPopup').showModal();
+    return;
+  }
+
+  throw Error('Sign-in is temporarily unavailable. Please try again.');
+}
 
     session = data;
     generation++;
