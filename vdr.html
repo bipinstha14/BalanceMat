@@ -1,11 +1,168 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>Balance Mat | Virtual Data Room</title><link rel="stylesheet" href="vdr.css"><script src="vdr.js" defer></script></head><body><header><a href="index.html" class="brand"><img src="logo1.png" alt="" onerror="this.hidden=true">BALANCE MAT</a><a href="index.html">Back to website</a></header><main><section id="login" class="login"><span class="eyebrow">RESTRICTED ACCESS</span><h1>Virtual Data Room</h1><p>Sign in with your authorised account to access corporate documents.</p><form id="form"><label for="email">Email address</label><input id="email" type="email" autocomplete="username" required><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required><button id="signin">Sign in securely</button></form></section><section id="room" hidden><div class="heading"><div><span class="eyebrow">CORPORATE DOCUMENTS</span><h1>Virtual Data Room</h1><p id="identity"></p></div><button id="logout" class="secondary">Sign out</button></div><nav id="crumb" aria-label="Folder path"></nav><div class="tools"><input id="search" type="search" placeholder="Search this folder" aria-label="Search this folder"><button id="refresh" class="secondary">Refresh</button></div><div id="entries" class="entries"></div><section id="preview" hidden><div class="heading"><h2 id="previewTitle"></h2><button id="closePreview" class="secondary">Close preview</button></div><div id="pdfControls">
-  <button id="prevPage" class="secondary">Previous</button>
-  <span id="pageInfo">Page 1</span>
-  <button id="nextPage" class="secondary">Next</button>
-  <button id="zoomOut" class="secondary">−</button>
-  <button id="zoomIn" class="secondary">+</button>
-</div>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Balance Mat | Virtual Data Room</title>
 
-<div id="pdfContainer" style="overflow:auto; background:#e2e8f0; padding:20px;">
-  <canvas id="pdfCanvas" style="display:block; margin:auto;"></canvas>
-</div></section></section><p id="status" role="status" aria-live="polite"></p></main><footer>Balance Mat · Authorised access only</footer></body></html>
+  <link rel="stylesheet" href="vdr.css">
+  <script src="vdr.js" defer></script>
+
+  <style>
+    #pdfControls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 15px;
+      background: #1e293b;
+      border-radius: 8px 8px 0 0;
+      color: white;
+    }
+
+    #pdfControls button {
+      width: auto;
+      margin: 0;
+      padding: 8px 15px;
+    }
+
+    #pdfContainer {
+      background: #cbd5e1;
+      padding: 20px;
+      overflow: auto;
+      max-height: 80vh;
+      min-height: 300px;
+      border-radius: 0 0 8px 8px;
+    }
+
+    #pdfCanvas {
+      display: block;
+      margin: auto;
+      background: white;
+      box-shadow: 0 4px 15px rgba(0,0,0,.2);
+    }
+
+    #pageInfo, #zoomInfo {
+      font-size: 14px;
+      white-space: nowrap;
+    }
+
+    #preview {
+      margin-top: 25px;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <a href="index.html" class="brand">
+    <img src="logo1.png" alt="" onerror="this.hidden=true">
+    BALANCE MAT
+  </a>
+  <a href="index.html">Back to website</a>
+</header>
+
+<main>
+
+  <section id="login" class="login">
+    <span class="eyebrow">RESTRICTED ACCESS</span>
+    <h1>Virtual Data Room</h1>
+
+    <p>Sign in with your authorised account to access corporate documents.</p>
+
+    <form id="form">
+      <label for="email">Email address</label>
+      <input id="email" type="email"
+             autocomplete="username" required>
+
+      <label for="password">Password</label>
+      <input id="password" type="password"
+             autocomplete="current-password" required>
+
+      <button id="signin">Sign in securely</button>
+    </form>
+  </section>
+
+  <section id="room" hidden>
+
+    <div class="heading">
+      <div>
+        <span class="eyebrow">CORPORATE DOCUMENTS</span>
+        <h1>Virtual Data Room</h1>
+        <p id="identity"></p>
+      </div>
+
+      <button id="logout" class="secondary">
+        Sign out
+      </button>
+    </div>
+
+    <nav id="crumb" aria-label="Folder path"></nav>
+
+    <div class="tools">
+      <input id="search" type="search"
+             placeholder="Search this folder"
+             aria-label="Search this folder">
+
+      <button id="refresh" class="secondary">
+        Refresh
+      </button>
+    </div>
+
+    <div id="entries" class="entries"></div>
+
+    <section id="preview" hidden>
+
+      <div class="heading">
+        <h2 id="previewTitle"></h2>
+
+        <button id="closePreview" class="secondary">
+          Close preview
+        </button>
+      </div>
+
+      <div id="pdfControls">
+
+        <button id="prevPage" class="secondary">
+          Previous
+        </button>
+
+        <span id="pageInfo">Page 1 of 1</span>
+
+        <button id="nextPage" class="secondary">
+          Next
+        </button>
+
+        <button id="zoomOut" class="secondary">−</button>
+
+        <span id="zoomInfo">100%</span>
+
+        <button id="zoomIn" class="secondary">+</button>
+
+      </div>
+
+      <div id="pdfContainer">
+        <canvas id="pdfCanvas"></canvas>
+      </div>
+
+    </section>
+
+  </section>
+
+  <p id="status" role="status" aria-live="polite"></p>
+
+</main>
+
+<footer>
+  Balance Mat · Authorised access only
+</footer>
+
+</body>
+</html>
