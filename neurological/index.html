@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neurological Research | Balance Mat</title>
+    <style>
+        :root {
+            --primary: #0071e3;
+            --dark: #0f172a;
+            --light: #f8fafc;
+            --gray: #64748b;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+        html { scroll-behavior: smooth; }
+        body { background: var(--light); color: var(--dark); overflow-x: hidden; }
+
+        /* Navigation */
+        nav { display: flex; justify-content: space-between; align-items: center; padding: 0.5rem 5%; background: rgba(15, 23, 42, 0.9); backdrop-filter: blur(10px); position: fixed; width: 100%; top: 0; z-index: 1000; border-bottom: 1px solid rgba(255,255,255,0.1); }
+        .logo { text-decoration: none; display: flex; align-items: center; }
+        .logo-icon { height: 42px; width: auto; margin-right: 0.65rem; }
+        .logo-text { display: flex; flex-direction: column; line-height: 1.1; }
+        .logo-title { font-size: 2rem; font-weight: 700; color: white; letter-spacing: -0.5px; }
+        .logo-tagline { font-size: 0.75rem; font-weight: 600; color: #f5a623; letter-spacing: 2px; margin-top: 4px; text-transform: uppercase; }
+        .nav-links { display: flex; align-items: center; list-style: none; }
+        .nav-links a { color: var(--light); text-decoration: none; margin-left: 2rem; font-size: 0.9rem; transition: color 0.3s; }
+        .nav-links a:hover { color: var(--primary); }
+
+        .dropdown { position: relative; display: inline-block; margin-left: 2rem; }
+        .dropdown > a { margin-left: 0; }
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            background: #0f172a;
+            min-width: 250px;
+            box-shadow: 0px 10px 30px rgba(0,0,0,0.5);
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.15);
+            top: 100%;
+            left: 0;
+            padding: 0.75rem 0;
+            z-index: 2000;
+            margin-top: 0.5rem;
+        }
+        .dropdown-menu a { display: block; padding: 0.6rem 1.2rem; margin: 0; font-size: 0.85rem; color: #cbd5e1; text-decoration: none; transition: background 0.2s, color 0.2s; cursor: pointer; }
+        .dropdown-menu a:hover { background: rgba(0, 113, 227, 0.15); color: #fff; }
+        .dropdown-menu a.current { color: var(--primary); font-weight: 600; }
+
+        /* Hero */
+        .hero { background: linear-gradient(180deg, #ffffff 0%, #eef4fb 100%); padding: 10rem 5% 5rem; text-align: center; }
+        .badge { background: rgba(0, 113, 227, 0.1); border: 1px solid var(--primary); color: var(--primary); padding: 0.5rem 1rem; border-radius: 50px; font-size: 0.85rem; display: inline-block; margin-bottom: 1.5rem; text-transform: uppercase; font-weight: 600; }
+        .hero h1 { font-size: 2.75rem; font-weight: 800; line-height: 1.15; margin-bottom: 1.25rem; max-width: 850px; margin-left: auto; margin-right: auto; }
+        .hero p { font-size: 1.15rem; color: #475569; margin-bottom: 2rem; max-width: 650px; margin-left: auto; margin-right: auto; }
+        .btn { background: var(--primary); color: white; padding: 0.85rem 1.75rem; border-radius: 8px; text-decoration: none; font-weight: 600; display: inline-block; transition: transform 0.2s, background 0.2s; border: none; cursor: pointer; font-size: 0.95rem; }
+        .btn:hover { background: #0077ed; transform: translateY(-2px); }
+        .btn-outline { background: transparent; color: var(--dark); border: 1.5px solid #cbd5e1; }
+        .btn-outline:hover { background: #f1f5f9; }
+        .hero-ctas { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+        /* Section shared */
+        section { padding: 5rem 5%; }
+        .section-title { font-size: 2rem; font-weight: 700; margin-bottom: 1rem; text-align: center; }
+        .section-subtitle { color: var(--gray); margin-bottom: 3rem; font-size: 1.05rem; text-align: center; max-width: 700px; margin-left: auto; margin-right: auto; }
+
+        /* Why section - checklist */
+        .why-section { background: #ffffff; }
+        .checklist { max-width: 800px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; }
+        .checklist div { background: var(--light); border-radius: 10px; padding: 1.1rem 1.4rem; font-weight: 600; color: #1e293b; font-size: 0.95rem; }
+
+        /* How it works */
+        .how-section { background: #f1f5f9; }
+        .steps { display: flex; justify-content: center; gap: 2rem; max-width: 950px; margin: 0 auto; flex-wrap: wrap; }
+        .step { background: white; border-radius: 14px; padding: 2rem; text-align: center; flex: 1; min-width: 220px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); }
+        .step-num { width: 42px; height: 42px; border-radius: 50%; background: var(--primary); color: white; display: flex; align-items: center; justify-content: center; font-weight: 700; margin: 0 auto 1rem; }
+        .step h4 { margin-bottom: 0.6rem; }
+        .step p { color: var(--gray); font-size: 0.9rem; }
+        .step-arrow { display: flex; align-items: center; color: #94a3b8; font-size: 1.5rem; }
+
+        /* Benefit cards */
+        .benefits-section { background: #ffffff; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 2rem; max-width: 1100px; margin: 0 auto; }
+        .card { background: #fff; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.08); border: 1px solid #f1f5f9; }
+        .card .emoji { font-size: 1.75rem; margin-bottom: 0.75rem; }
+        .card h4 { font-size: 1.2rem; margin-bottom: 0.9rem; }
+        .card ul { list-style: none; }
+        .card ul li { margin-bottom: 0.5rem; position: relative; padding-left: 1.4rem; color: var(--gray); font-size: 0.92rem; }
+        .card ul li::before { content: "✓"; position: absolute; left: 0; color: var(--primary); font-weight: bold; }
+
+        /* Data & reporting */
+        .data-section { background: var(--dark); color: white; }
+        .data-section .section-title, .data-section .section-subtitle { color: white; }
+        .data-section .section-subtitle { color: #cbd5e1; }
+        .data-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem; max-width: 1100px; margin: 0 auto; }
+        .data-card { background: #1e293b; border-radius: 14px; padding: 2rem; }
+        .data-card h4 { margin-bottom: 1rem; color: #60a5fa; }
+        .data-card ul { list-style: none; margin-bottom: 0; }
+        .data-card ul li { margin-bottom: 0.5rem; position: relative; padding-left: 1.4rem; color: #cbd5e1; font-size: 0.9rem; }
+        .data-card ul li::before { content: "▸"; position: absolute; left: 0; color: #60a5fa; }
+        table.dash { width: 100%; border-collapse: collapse; margin-top: 1rem; font-size: 0.85rem; }
+        table.dash th, table.dash td { text-align: left; padding: 0.55rem 0.6rem; border-bottom: 1px solid #334155; }
+        table.dash th { color: #94a3b8; font-weight: 600; text-transform: uppercase; font-size: 0.72rem; letter-spacing: 0.5px; }
+        .tag { padding: 0.2rem 0.6rem; border-radius: 20px; font-size: 0.75rem; font-weight: 600; }
+        .tag.up { background: rgba(34,197,94,0.15); color: #4ade80; }
+        .tag.down { background: rgba(239,68,68,0.15); color: #f87171; }
+
+        /* Use case */
+        .usecase-section { background: #f1f5f9; }
+        .usecase-grid { max-width: 950px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+        .usecase-card { background: white; border-radius: 14px; padding: 2rem; }
+        .usecase-card.before { border-left: 4px solid #94a3b8; }
+        .usecase-card.after { border-left: 4px solid var(--primary); }
+        .usecase-card h5 { text-transform: uppercase; letter-spacing: 1px; font-size: 0.8rem; color: var(--gray); margin-bottom: 0.75rem; }
+        .usecase-card p { color: #334155; font-size: 0.95rem; line-height: 1.6; font-style: italic; }
+
+        /* Trust */
+        .trust-section { background: #ffffff; text-align: center; }
+        .trust-list { display: flex; justify-content: center; flex-wrap: wrap; gap: 1rem 2.5rem; max-width: 800px; margin: 2rem auto 0; }
+        .trust-list div { font-weight: 600; color: #1e293b; font-size: 0.95rem; }
+        .trust-list div span { color: var(--primary); margin-right: 0.4rem; }
+
+        .role-label { font-weight: 700; color: var(--primary); font-size: 0.88rem; margin-bottom: 0.9rem; }
+        .team-card p { color: var(--gray); font-size: 0.92rem; line-height: 1.6; margin-bottom: 0.9rem; }
+        .team-card p:last-child { margin-bottom: 0; }
+
+        .photo-section { background: #ffffff; text-align: center; }
+        .photo-frame {
+            max-width: 850px; margin: 0 auto; border-radius: 14px; overflow: hidden;
+            border: 1px solid #e2e8f0; box-shadow: 0 10px 25px rgba(15,23,42,0.08);
+        }
+        .photo-frame img { width: 100%; display: block; }
+        .photo-placeholder {
+            aspect-ratio: 16/9; display: flex; align-items: center; justify-content: center;
+            background: var(--light); color: var(--gray); font-size: 0.95rem; padding: 2rem; text-align: center;
+        }
+        .photo-caption { color: var(--gray); font-size: 0.9rem; font-style: italic; margin-top: 1rem; }
+
+        .highlight-box {
+            max-width: 850px; margin: 0 auto; background: #eef4fb; border-left: 4px solid var(--primary);
+            border-radius: 8px; padding: 1.75rem 2rem;
+        }
+        .highlight-box h3 { margin-bottom: 0.75rem; color: var(--dark); }
+        .highlight-box p { color: #334155; }
+
+        /* CTA footer */
+        .cta-footer { background: var(--dark); color: white; text-align: center; padding: 5rem 5%; }
+        .cta-footer h2 { font-size: 2rem; margin-bottom: 1rem; }
+        .cta-footer p { color: #cbd5e1; margin-bottom: 2rem; max-width: 600px; margin-left: auto; margin-right: auto; }
+        .footer-copy { text-align: center; padding: 1.5rem 5%; background: var(--dark); color: #64748b; font-size: 0.8rem; border-top: 1px solid rgba(255,255,255,0.08); }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            .nav-links { display: none; }
+            .step-arrow { display: none; }
+        }
+    
+/* ===== Mobile menu ===== */
+.hamburger {
+    display: none; flex-direction: column; justify-content: center; gap: 5px;
+    width: 32px; height: 32px; background: none; border: none; cursor: pointer;
+    padding: 0; z-index: 1200;
+}
+.hamburger span { width: 100%; height: 2px; background: #fff; display: block; border-radius: 2px; transition: transform 0.2s, opacity 0.2s; }
+.hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+@media (max-width: 768px) {
+    .hamburger { display: flex; }
+    .nav-links.open {
+        display: flex !important; flex-direction: column; align-items: flex-start;
+        position: fixed; top: 0; right: 0; height: 100vh; width: 78%; max-width: 320px;
+        background: rgba(15,23,42,0.98); backdrop-filter: blur(10px);
+        padding: 6rem 2rem 2rem; gap: 0.4rem; overflow-y: auto;
+        box-shadow: -10px 0 30px rgba(0,0,0,0.4);
+    }
+    .nav-links.open a { margin-left: 0; margin-top: 0.5rem; font-size: 1rem; width: 100%; }
+    .nav-links.open .dropdown { margin-left: 0; width: 100%; }
+    .nav-links.open .dropdown-menu { position: static; box-shadow: none; margin-top: 0.3rem; width: 100%; display: none; }
+    .nav-links.open .dropdown-menu.open { display: block; }
+}
+</style>
+<link rel="stylesheet" href="/site.css"></head>
+<body>
+<div class="sm-bar" role="navigation" aria-label="Main"><a class="sm-logo" href="/"><img src="/logo1.png" alt=""><span><b>Balance Mat</b><small>LIVE WELL LONGER</small></span></a><button type="button" class="sm-burger" aria-label="Toggle menu" aria-expanded="false">☰</button><div class="sm-links"><a class="sm-item" href="/">Home</a><div class="sm-drop"><button type="button" class="sm-item">About ▾</button><div class="sm-menu"><a href="/company/">Company</a><a href="/team/">The Team</a><a href="/patents/">Patents</a></div></div><div class="sm-drop"><button type="button" class="sm-item">Solutions ▾</button><div class="sm-menu"><a href="/aged-care/">Aged Care Facilities</a><a href="/sports-concussion/">Sports &amp; Concussion</a><a href="/allied-health/">Allied Health Practitioners</a></div></div><a class="sm-item" href="/technology/">Technology</a><a class="sm-item" href="/crc/">CRC Care Economy</a><div class="sm-drop"><button type="button" class="sm-item">Medical ▾</button><div class="sm-menu"><a href="/diabetes/">Diabetes</a><a href="/neurological/">Neurological</a></div></div><a class="sm-item" href="/global/">Global</a><div class="sm-drop"><button type="button" class="sm-item">Our Partners ▾</button><div class="sm-menu"><a href="/vestech-medical/">Vestech Medical</a><a href="/avant-group/">Avant Group</a><a href="/university-of-canberra/">University of Canberra</a></div></div><a class="sm-item" href="/#technical">Technical</a><div class="sm-drop"><button type="button" class="sm-item">Data Room ▾</button><div class="sm-menu"><a href="/vdr/">🔒 Secure Data Room</a></div></div><a class="sm-item" href="/#contact">Contact</a></div></div><a class="sm-login" href="https://balancemat.org" target="_blank" rel="noopener">Log In</a><script src="/site.js"></script>
+
+    <!-- Navigation -->
+    
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="badge">Medical · Neurological Research</div>
+        <h1>Advancing Neurological Research with Balance Mat</h1>
+        <p>Exploring innovative approaches to assess neurological function, postural control, and neuropathy through advanced clinical research.</p>
+        <div class="hero-ctas">
+            <a href="/#contact" class="btn">Discuss This Research</a>
+            <a href="mailto:Ian.Bergman@balancemat.com.au?subject=Neurological%20Research%20Enquiry" class="btn btn-outline">Enquire About Collaboration</a>
+        </div>
+    </section>
+
+    <!-- Research collaboration -->
+    <section class="why-section">
+        <h2 class="section-title">Research Collaboration</h2>
+        <p class="section-subtitle" style="max-width:800px;">Balance Mat is being explored as a clinical research tool to investigate neurological conditions and measure changes associated with sensory and motor function. This research brings together expertise in neuroscience, neurology, and clinical neurophysiology to better understand human balance, nerve function, and neurological health.</p>
+    </section>
+
+    <!-- Team -->
+    <section class="benefits-section">
+        <h2 class="section-title">Research Team</h2>
+        <p class="section-subtitle">Leading clinical and academic expertise guiding this research.</p>
+        <div class="grid">
+            <div class="card team-card">
+                <h4>Professor Vaughan Macefield</h4>
+                <div class="role-label">Professor of Neuroscience, Central Clinical School, Monash University</div>
+                <p>Professor Macefield is internationally recognised for his pioneering work in neuroscience, particularly for developing methodologies to record the firing properties of single, type-identified sympathetic neurones supplying muscle and skin.</p>
+                <p>More recently, he has developed advanced techniques for recording muscle sympathetic nerve activity (MSNA) simultaneously with functional magnetic resonance imaging (fMRI) of the brain, providing new insight into the relationship between the nervous system and brain function.</p>
+            </div>
+            <div class="card team-card">
+                <h4>Dr Branko Borojevic</h4>
+                <div class="role-label">Neuromuscular and Neurophysiology Fellow, Alfred Health</div>
+                <p>Dr Borojevic is a neurology and internal medicine trainee and researcher with specialist interests in neuromuscular disorders and clinical neurophysiology. His broader clinical interests include stroke medicine, general neurology, and medical education.</p>
+                <p>He has recently been using Balance Mat to assess people with neuropathy and investigate its potential role in neurological testing.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Photo -->
+    <section class="photo-section">
+        <h2 class="section-title">Clinical Research Assessment</h2>
+        <div class="photo-frame">
+            <img src="/neurological.png" alt="Ian Bergman with Professor Vaughan Macefield on the Balance Mat, with Dr Branko Borojevic standing alongside">
+        </div>
+        <p class="photo-caption">Ian Bergman with Professor Vaughan Macefield on the Balance Mat, with Dr Branko Borojevic alongside during a clinical assessment.</p>
+    </section>
+
+    <!-- Highlight -->
+    <section class="why-section" style="background:#f8fafc;">
+        <div class="highlight-box">
+            <h3>Building the Future of Neurological Assessment</h3>
+            <p>Through collaboration between neuroscience researchers and clinical specialists, Balance Mat is contributing to research into objective, quantifiable assessment of balance, nerve function, and neurological health.</p>
+        </div>
+    </section>
+
+    <!-- Trust -->
+    <section class="trust-section">
+        <h2 class="section-title">Grounded in Clinical Research</h2>
+        <div class="trust-list">
+            <div><span>✔</span>Academic and clinical collaboration</div>
+            <div><span>✔</span>Objective, quantifiable data</div>
+            <div><span>✔</span>Non-invasive assessment</div>
+            <div><span>✔</span>TGA approved device</div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <div class="cta-footer">
+        <h2>Interested in Neurological Research Collaboration?</h2>
+        <p>We'd welcome the chance to talk with researchers and clinicians about how Balance Mat can support neurological assessment and testing.</p>
+        <a href="/#contact" class="btn">Get in Touch</a>
+    </div>
+    <div class="footer-copy">© 2026 Balance Mat Pty Ltd. All Rights Reserved. Patented System.</div>
+
+    <!-- VDR Modal -->
+    
+
+    <script>
+        function toggleMobileMenu() {
+    const nav = document.getElementById("navLinks");
+    const btn = document.querySelector(".hamburger");
+    nav.classList.toggle("open");
+    btn.classList.toggle("open");
+    btn.setAttribute("aria-expanded", nav.classList.contains("open"));
+}
+
+function toggleDropdown(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            const menu = e.currentTarget.nextElementSibling;
+            document.querySelectorAll(".dropdown-menu").forEach(m => { if (m !== menu) m.style.display = "none"; });
+            menu.style.display = (menu.style.display === "block") ? "none" : "block";
+        }
+        document.addEventListener("click", function () {
+            document.querySelectorAll(".dropdown-menu").forEach(m => m.style.display = "none");
+        });
+    </script>
+</body>
+</html>

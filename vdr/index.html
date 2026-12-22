@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Balance Mat | Virtual Data Room</title>
+
+  <link rel="stylesheet" href="/vdr.css">
+  <script src="/vdr.js" defer></script>
+
+  <style>
+    #pdfControls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 15px;
+      background: #1e293b;
+      border-radius: 8px 8px 0 0;
+      color: white;
+    }
+
+    #pdfControls button {
+      width: auto;
+      margin: 0;
+      padding: 8px 15px;
+    }
+
+    #pdfContainer {
+      background: #cbd5e1;
+      padding: 20px;
+      overflow: auto;
+      max-height: 80vh;
+      min-height: 300px;
+      border-radius: 0 0 8px 8px;
+    }
+
+    #pdfCanvas {
+      display: block;
+      margin: auto;
+      background: white;
+      box-shadow: 0 4px 15px rgba(0,0,0,.2);
+    }
+
+    #pageInfo, #zoomInfo {
+      font-size: 14px;
+      white-space: nowrap;
+    }
+
+    #preview {
+      margin-top: 25px;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+  </style>
+<link rel="stylesheet" href="/site.css"><style>body{padding-top:70px!important}</style></head>
+
+<body>
+<div class="sm-bar" role="navigation" aria-label="Main"><a class="sm-logo" href="/"><img src="/logo1.png" alt=""><span><b>Balance Mat</b><small>LIVE WELL LONGER</small></span></a><button type="button" class="sm-burger" aria-label="Toggle menu" aria-expanded="false">☰</button><div class="sm-links"><a class="sm-item" href="/">Home</a><div class="sm-drop"><button type="button" class="sm-item">About ▾</button><div class="sm-menu"><a href="/company/">Company</a><a href="/team/">The Team</a><a href="/patents/">Patents</a></div></div><div class="sm-drop"><button type="button" class="sm-item">Solutions ▾</button><div class="sm-menu"><a href="/aged-care/">Aged Care Facilities</a><a href="/sports-concussion/">Sports &amp; Concussion</a><a href="/allied-health/">Allied Health Practitioners</a></div></div><a class="sm-item" href="/technology/">Technology</a><a class="sm-item" href="/crc/">CRC Care Economy</a><div class="sm-drop"><button type="button" class="sm-item">Medical ▾</button><div class="sm-menu"><a href="/diabetes/">Diabetes</a><a href="/neurological/">Neurological</a></div></div><a class="sm-item" href="/global/">Global</a><div class="sm-drop"><button type="button" class="sm-item">Our Partners ▾</button><div class="sm-menu"><a href="/vestech-medical/">Vestech Medical</a><a href="/avant-group/">Avant Group</a><a href="/university-of-canberra/">University of Canberra</a></div></div><a class="sm-item" href="/#technical">Technical</a><div class="sm-drop"><button type="button" class="sm-item">Data Room ▾</button><div class="sm-menu"><a href="/vdr/">🔒 Secure Data Room</a></div></div><a class="sm-item" href="/#contact">Contact</a></div></div><a class="sm-login" href="https://balancemat.org" target="_blank" rel="noopener">Log In</a><script src="/site.js"></script>
+
+
+
+<main>
+  <button type="button" id="back" class="secondary">← Back</button>
+
+  <section id="login" class="login">
+    <span class="eyebrow">RESTRICTED ACCESS</span>
+    <h1>Virtual Data Room</h1>
+
+    <p>Sign in with your authorised account to access corporate documents.</p>
+
+    <form id="form">
+      <label for="email">Email address</label>
+      <input id="email" type="email"
+             autocomplete="username" required>
+
+      <label for="password">Password</label>
+      <input id="password" type="password"
+             autocomplete="current-password" required>
+
+      <button id="signin">Sign in securely</button>
+    </form>
+  </section>
+
+  <section id="room" hidden>
+
+    <div class="heading">
+      <div>
+        <span class="eyebrow">CORPORATE DOCUMENTS</span>
+        <h1>Virtual Data Room</h1>
+        <p id="identity"></p>
+      </div>
+
+      <button id="logout" class="secondary">
+        Sign out
+      </button>
+    </div>
+
+    <nav id="crumb" aria-label="Folder path"></nav>
+
+    <div class="tools">
+      <input id="search" type="search"
+             placeholder="Search this folder"
+             aria-label="Search this folder">
+
+      <button id="refresh" class="secondary">
+        Refresh
+      </button>
+    </div>
+
+    <div id="entries" class="entries"></div>
+
+    <section id="preview" hidden>
+
+      <div class="heading">
+        <h2 id="previewTitle"></h2>
+
+        <button id="closePreview" class="secondary">
+          Close preview
+        </button>
+      </div>
+
+      <div id="pdfControls">
+
+        <button id="prevPage" class="secondary">
+          Previous
+        </button>
+
+        <span id="pageInfo">Page 1 of 1</span>
+
+        <button id="nextPage" class="secondary">
+          Next
+        </button>
+
+        <button id="zoomOut" class="secondary">−</button>
+
+        <span id="zoomInfo">100%</span>
+
+        <button id="zoomIn" class="secondary">+</button>
+
+      </div>
+
+      <div id="pdfContainer">
+        <canvas id="pdfCanvas"></canvas>
+      </div>
+
+    </section>
+
+  </section>
+
+  <p id="status" role="status" aria-live="polite"></p>
+
+</main>
+
+<footer>
+  Balance Mat · Authorised access only
+</footer>
+<dialog id="accessPopup" style="
+  border: none;
+  border-radius: 16px;
+  padding: 35px;
+  width: 90%;
+  max-width: 420px;
+  box-sizing: border-box;
+  text-align: center;
+  background: white;
+  color: #0f172a;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+">
+
+  <div style="font-size: 40px;">🔒</div>
+
+  <h2 style="color: #0f172a;">
+    Access Required
+  </h2>
+
+  <p style="color: #475569; line-height: 1.6;">
+    Access to the Balance Mat Virtual Data Room
+    is restricted to authorised users.
+  </p>
+
+  <p style="color: #475569;">
+    For access details, please contact:
+  </p>
+
+  <a href="mailto:Ian.Bergman@balancemat.com.au"
+     style="color: #2563eb;
+            font-weight: bold;
+            overflow-wrap: anywhere;">
+    Ian.Bergman@balancemat.com.au
+  </a>
+
+  <br><br>
+
+  <a href="mailto:Ian.Bergman@balancemat.com.au?subject=Balance%20Mat%20Data%20Room%20Access%20Request"
+     style="
+       display: block;
+       padding: 12px;
+       background: #2563eb;
+       color: white;
+       border-radius: 8px;
+       text-decoration: none;
+       font-weight: bold;
+     ">
+    Request Access
+  </a>
+
+  <br>
+
+  <button type="button"
+          onclick="document.getElementById('accessPopup').close()"
+          style="
+            width: 100%;
+            background: #e2e8f0;
+            color: #0f172a;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+          ">
+    Close
+  </button>
+
+</dialog>
+
+<style>
+  #accessPopup::backdrop {
+    background: rgba(15, 23, 42, 0.75);
+    backdrop-filter: blur(5px);
+  }
+</style>
+</body>
+</html>
