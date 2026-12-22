@@ -609,5 +609,5 @@ $('back').onclick = () => {
   if (session && !$('preview').hidden) { $('closePreview').click(); }
   else if (session && path) { browse(path.slice(0, path.lastIndexOf('/'))); }
   else if (history.length > 1) { history.back(); }
-  else { location.href = '/'; }
+  else { location.href = location.protocol === 'file:' ? '../index.html' : '../'; }
 };
